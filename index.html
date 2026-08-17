@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo-small.png" />
+    <title>Movie Store</title>
+    <script>
+      // Painted before the bundle loads — applies the saved theme and
+      // matching background immediately, so launch never flashes
+      try {
+        var theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.background =
+          theme === "dark" ? "#09090b" : "#f6f7f9";
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
